@@ -16,7 +16,11 @@ button[aria-pressed="true"] .logo{animation-play-state:paused}
 h1{margin:0;font:normal clamp(48px,10vw,76px)/1 "Times New Roman",Times,serif}
 p{margin:9px 0 0;font-size:clamp(23px,5vw,33px);line-height:1.1}
 @media(prefers-reduced-motion:reduce){.logo{animation:none}}
-.pixel-logo{image-rendering:pixelated}
+.pixel-logo,.pixel-lettering{image-rendering:pixelated}
+main>h1,main>p{position:relative}
+.pixel-lettering{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pixel-ready{color:transparent}
+@media(forced-colors:active){.pixel-lettering{display:none}.pixel-ready{color:CanvasText}}
 </style>
 </head>
 <body>
@@ -40,6 +44,41 @@ original.decode().then(() => {
   ctx.drawImage(original, 0, 0, logo.width, logo.height);
   original.replaceWith(logo);
 }).catch(() => {});
+
+function pixelateText() {
+  const items = [...document.querySelectorAll("main > h1, main > p")].map(el => {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    canvas.className = "pixel-lettering";
+    canvas.setAttribute("aria-hidden", "true");
+    const color = getComputedStyle(el).color;
+    const label = el.textContent;
+    el.append(canvas);
+    return {el, canvas, ctx, color, label};
+  }).filter(Boolean);
+  function paint() {
+    for (const {el, canvas, ctx, color, label} of items) {
+      const {width, height} = el.getBoundingClientRect();
+      if (!width || !height) continue;
+      canvas.width = Math.max(1, Math.round(width * .53));
+      canvas.height = Math.max(1, Math.round(height * .53));
+      const style = getComputedStyle(el);
+      ctx.scale(canvas.width / width, canvas.height / height);
+      ctx.font = style.fontSize + " " + style.fontFamily;
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      const m = ctx.measureText(label);
+      const baseline = (height + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+      ctx.fillText(label, width / 2, Number.isFinite(baseline) ? baseline : height * .77);
+      el.classList.add("pixel-ready");
+    }
+  }
+  paint();
+  addEventListener("resize", paint, {passive:true});
+}
+document.fonts.ready.then(pixelateText).catch(() => {});
 </script>
 </body>
 </html>
