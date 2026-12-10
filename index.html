@@ -16,6 +16,7 @@ button[aria-pressed="true"] .logo{animation-play-state:paused}
 h1{margin:0;font:normal clamp(48px,10vw,76px)/1 "Times New Roman",Times,serif}
 p{margin:9px 0 0;font-size:clamp(23px,5vw,33px);line-height:1.1}
 @media(prefers-reduced-motion:reduce){.logo{animation:none}}
+.pixel-logo{image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -24,5 +25,21 @@ p{margin:9px 0 0;font-size:clamp(23px,5vw,33px);line-height:1.1}
 <h1>ждите</h1>
 <p>в этой суууу</p>
 </main>
+<script>
+const original = document.querySelector("img.logo");
+original.decode().then(() => {
+  const logo = document.createElement("canvas");
+  logo.className = "logo pixel-logo";
+  logo.width = 184;
+  logo.height = Math.round(logo.width * original.naturalHeight / original.naturalWidth);
+  logo.setAttribute("role", "img");
+  logo.setAttribute("aria-label", original.alt);
+  const ctx = logo.getContext("2d");
+  if (!ctx) return;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(original, 0, 0, logo.width, logo.height);
+  original.replaceWith(logo);
+}).catch(() => {});
+</script>
 </body>
 </html>
