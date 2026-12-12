@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Mytishchi Capital Group — Corporate Directory</title>
+  <style>
+    body { max-width: 760px; margin: 32px auto; padding: 0 16px; background: #f5f2e7; color: #242424; font: 16px/1.5 "Times New Roman", Arial; }
+    button, input, select, textarea { font: inherit; font-family: Arial; }
+    header { display: grid; grid-template-columns: minmax(0, 1fr) 205px; align-items: center; gap: 12px; border: 3px double #777; background: #000; color: #fff; padding: 12px; }
+    .header-brands { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: center; gap: 9px 12px; min-width: 0; }
+    h1 { margin: 0; line-height: 1; }
+    .group-logo { display: block; width: 373px; max-width: 100%; height: auto; }
+    .mytcap-logo { display: block; width: 130px; max-width: 100%; height: auto; }
+    .monogram { grid-row: 1 / 3; }
+    .monogram img { display: block; width: 82px; max-width: 100%; height: auto; filter: invert(1); }
+    .header-contacts { border-left: 1px solid #666; padding-left: 10px; text-align: right; overflow-wrap: anywhere; font: 12px/1.5 Arial; }
+    .header-contacts a { color: #fff; }
+    .header-contacts a:visited { color: #d5b9ef; }
+    .header-contacts b { font-size: 11px; }
+    header p { margin: 0; }
+    a { color: #0000a0; }
+    a:visited { color: #660080; }
+    li { margin: 16px 0; }
+    small { display: block; color: #555; }
+    footer { border-top: 1px solid #999; margin-top: 28px; padding-top: 12px; font-size: 14px; }
+    .directory-note { padding: 12px; border: 1px solid #999; background: #fffdf5; }
+    .group-slogan { margin: 20px 0 6px; font: bold 22px "Times New Roman", Arial; }
+    @media (max-width: 640px) {
+      body { margin-top: 10px; padding: 0 8px; }
+      header { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px; }
+      .header-brands { grid-template-columns: 62px minmax(0, 1fr); gap: 8px 10px; }
+      .monogram img { width: 62px; }
+      .mytcap-logo { width: 112px; }
+      .header-contacts { border-left: 0; border-top: 1px dotted #777; padding: 6px 0 0; text-align: left; }
+      .header-contacts b { display: inline-block; width: 43px; }
+      .header-contacts br { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-brands">
+      <div class="monogram"><img src="assets/brand/mkg-monogram.svg" width="868" height="438" alt="MKG monogram"></div>
+      <h1 aria-label="Mytishchi Capital Group"><img class="group-logo" src="assets/brand/mkg-wordmark-white.svg" width="373" height="45" alt="Mytishchi Capital Group"></h1>
+      <img class="mytcap-logo" src="assets/brand/mytcap-white.svg" width="185" height="49" alt="MytCap">
+    </div>
+      <div class="header-contacts">
+        <p><b>CALL</b><br><a href="tel:+74958322433">+7 (495) 832-2433 (call)</a></p>
+        <p><b>EMAIL</b><br><a href="mailto:clerk@mytishchi-capital.group">clerk@mytishchi-capital.group</a></p>
+      </div>
+  </header>
+  <main>
+    <p class="group-slogan">CAPITAL WITHOUT BORDERS.</p>
+    <h2>Group divisions</h2>
+    <ul>
+      <li><a data-site="easycash" href="https://easycash.mytishchi-capital.group/">EasyCash</a><small>Member rewards and account services</small></li>
+      <li><a data-site="private" href="https://private.mytishchi-capital.group/">Private</a><small>Private banking</small></li>
+      <li><a data-site="debt" href="https://debt.mytishchi-capital.group/">Debt</a><small>Debt portfolios and fixed-income products</small></li>
+      <li><a data-site="offshore" href="https://offshore.mytishchi-capital.group/">Offshore</a><small>International account services</small></li>
+      <li><a data-site="gov" href="https://gov.mytishchi-capital.group/">Gov</a><small>Government and institutional solutions</small></li>
+      <li><a data-site="decrypt" href="https://decrypt.mytishchi-capital.group/">Decrypt</a><small>File recovery and security</small></li>
+      <li><a data-site="bankrotstvo" href="https://bankrotstvo.mytishchi-capital.group/">Bankruptcy</a><small>Debt analysis and advisory services</small></li>
+    </ul>
+    <p class="directory-note">Mytishchi Capital Group service directory. Select a division to access its website.</p>
+  </main>
+  <footer>
+    Mytishchi Capital Group · Corporate Directory
+    <p style="overflow-wrap:anywhere"><b>CALL</b> <a href="tel:+74958322433">+7 (495) 832-2433 (call)</a><br><b>EMAIL</b> <a href="mailto:clerk@mytishchi-capital.group">clerk@mytishchi-capital.group</a></p>
+  </footer>
+  <script>
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      document.querySelectorAll('a[data-site]').forEach(function (link) {
+        link.href = new URL('sites/' + link.dataset.site + '/', new URL('./', location.href)).href;
+      });
+    }
+  </script>
+</body>
+</html>
